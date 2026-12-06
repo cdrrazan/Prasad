@@ -46,7 +46,7 @@ LF, 2-space indentation) and the conventions already in the code:
 | CSS | Put theme customisations in `assets/css/user.css`; leave the vendored `theme.css` and minified libraries untouched |
 
 Third-party files (`jquery.min.js`, `search.js` (Simple-Jekyll-Search),
-`masonry.pkgd.min.js`, `ie10-viewport-bug-workaround.js`, `lunr.js`, `theme.css`)
+`masonry.pkgd.min.js`, `lunr.js`, `theme.css`)
 are vendored; update them only by replacing them with a new upstream release.
 
 ## Tests

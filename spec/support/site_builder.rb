@@ -3,6 +3,9 @@
 # Builds the site from the repository root into a temporary directory.
 # Each distinct combination of config overrides and JEKYLL_ENV is built once
 # and reused by every spec that asks for it.
+#
+# Builds run in UTC so post URLs don't depend on the machine's time zone: a
+# post dated 2018-10-03 00:00 +0545 is 2018-10-02 in UTC, and its URL says so.
 module SiteBuilder
   ROOT = File.expand_path("../..", __dir__)
 
@@ -26,7 +29,7 @@ module SiteBuilder
 
       with_jekyll_env(env) do
         config = Jekyll.configuration(
-          overrides.merge(
+          {"timezone" => "UTC"}.merge(overrides).merge(
             "source" => ROOT,
             "destination" => destination,
             "quiet" => true

@@ -42,7 +42,7 @@ RSpec.describe "Site build" do
 
     it "lists pages as well as posts" do
       expect(locations).to include("/", "/about.html", "/contact.html", "/theme-setup/", "/category/blog/")
-      expect(locations).to include("/blog/2018/10/03/automating-the-newspaper-and-magazine-download.html")
+      expect(locations).to include("/blog/2018/10/02/automating-the-newspaper-and-magazine-download.html")
     end
 
     it "is referenced from robots.txt" do

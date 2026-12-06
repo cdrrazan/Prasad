@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 RSpec.describe "Third-party integrations" do
-  let(:post) { "blog/2018/10/03/automating-the-newspaper-and-magazine-download.html" }
+  let(:post) { "blog/2018/10/02/automating-the-newspaper-and-magazine-download.html" }
 
   describe "Google Analytics 4" do
     let(:with_id) { {"google_analytics" => "G-TEST123"} }

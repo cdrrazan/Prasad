@@ -9,7 +9,7 @@ module SiteHelpers
     contact.html
     theme-setup/index.html
     category/blog/index.html
-    blog/2018/10/03/automating-the-newspaper-and-magazine-download.html
+    blog/2018/10/02/automating-the-newspaper-and-magazine-download.html
   ].freeze
 
   def site_dir(overrides = {}, env: "production")

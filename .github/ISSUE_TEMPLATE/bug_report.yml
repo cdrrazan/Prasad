@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the Prasad theme is broken or looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [README](https://github.com/cdrrazan/prasad#readme) and existing issues first.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `bundle exec jekyll serve`
+        2. Open ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you use the theme?
+      options:
+        - Fork / clone of this repository
+        - remote_theme
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Ruby and Jekyll versions
+      description: Output of `ruby -v` and `bundle exec jekyll -v`
+      placeholder: ruby 3.2.2, jekyll 4.3.4
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS (for display issues)
+      placeholder: Firefox 133 on macOS 15
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build output or browser console errors
+      render: shell

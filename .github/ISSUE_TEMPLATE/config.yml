@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live demo
+    url: https://prasad.theme.rsynk.com
+    about: See the theme in action before reporting.
+  - name: Security vulnerability
+    url: https://github.com/cdrrazan/prasad/security/advisories/new
+    about: Please report security issues privately, not as a public issue.

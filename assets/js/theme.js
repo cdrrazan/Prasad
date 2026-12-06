@@ -1,6 +1,6 @@
 /**
  * Prasad theme behaviour (jQuery). Loaded at the end of every page by
- * _layouts/default.html, after jQuery and masonry.pkgd.min.js.
+ * _layouts/default.html, after jQuery.
  *
  * Several handlers below target elements the current templates don't render
  * (.hideshare, .back-to-top, .alertbar, a.smoothscroll, a.sscroll); they are
@@ -47,20 +47,6 @@ jQuery(document).ready(function ($) {
       $('.alertbar').fadeOut();
     }
   });
-
-  // masonry
-  // Lays out the post cards on the home page and category archives.
-  // imagesLoaded is bundled in masonry.pkgd.min.js; re-running the layout as
-  // each image loads stops cards overlapping while cover images arrive.
-  if ($('.masonrygrid').length) {
-    var $grid = $('.masonrygrid').masonry({
-      itemSelector: '.grid-item'
-    });
-    $grid.imagesLoaded().progress(function () {
-      $grid.masonry();
-    });
-  }
-
 
   // Smooth scroll to an anchor
   $('a.smoothscroll[href*="#"]')

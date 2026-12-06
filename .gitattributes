@@ -13,6 +13,5 @@
 assets/js/jquery.min.js                     linguist-vendored
 assets/js/lunr.js                           linguist-vendored
 assets/js/search.js                         linguist-vendored
-assets/js/masonry.pkgd.min.js               linguist-vendored
 # Base stylesheet inherited from the upstream WowThemes Affiliates theme.
 assets/css/theme.css                        linguist-vendored

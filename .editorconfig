@@ -13,7 +13,7 @@ indent_size = 2
 trim_trailing_whitespace = false
 
 # Vendored / minified third-party files: don't impose our style on them.
-[{assets/js/jquery.min.js,assets/js/lunr.js,assets/js/search.js,assets/js/masonry.pkgd.min.js,assets/css/theme.css}]
+[{assets/js/jquery.min.js,assets/js/lunr.js,assets/js/search.js,assets/css/theme.css}]
 indent_style = unset
 indent_size = unset
 trim_trailing_whitespace = false

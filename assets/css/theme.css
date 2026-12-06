@@ -240,6 +240,22 @@ section.recent-posts {
     width: 85%;
 }
 
+/* Post cards on the home page and category archives: one column on phones,
+   two from the md breakpoint. Cards keep their own height (align-items: start)
+   and their 30px bottom margin provides the row gap. */
+.post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 30px;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .post-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .listrecent .wrapfooter {
     font-size: 12px;
     margin-top: 30px;

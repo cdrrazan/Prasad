@@ -1,0 +1,29 @@
+# Builds the theme's demo site on every push and pull request.
+# The theme has no test suite yet, so a clean production build is the check.
+name: CI
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Ruby version comes from .ruby-version; bundler-cache runs
+      # `bundle install` (frozen to Gemfile.lock) and caches the gems.
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production

@@ -70,7 +70,7 @@ authors:
 
 1. **Logo:** `default.html` only shows the logo image when `logo` is literally `true`, and
    then uses `true` as the path. With a path (as in the demo), the text brand is shown.
-   The text brand itself is written directly in `default.html`.
+   The text brand is the site `name`.
 2. **Google Analytics:** the snippet is Universal Analytics (`analytics.js`), which Google
    stopped processing in 2023; it is included on every page even when the ID is empty.
 3. **Things in the demo config that don't take effect:**

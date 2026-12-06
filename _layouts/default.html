@@ -14,7 +14,7 @@ page.layout (added to the body as class "layout-NAME").
 Customise: the navigation menu, newsletter band, social links and footer text
 are written directly in this file; edit them here.
 Note: the logo image is only used when site.logo is literally `true`; with a
-path (as in _config.yml) the text brand below is shown instead.
+path (as in _config.yml) the text brand below (site.name) is shown instead.
 {%- endcomment -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -65,7 +65,7 @@ endcapture %}
             {% if site.logo == true %}
             <img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{ site.name }}">
             {% else %}
-            John Doe
+            {{ site.name }}
             {% endif %}
         </a>
         <!-- End Logo -->

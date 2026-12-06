@@ -1,11 +1,11 @@
 {%- comment -%}
 Base layout: every page renders inside it.
 
-Contains the <head> (Bootstrap 4.0.0-alpha.6, Font Awesome 4 and 5, Rubik font,
+Contains the <head> (Bootstrap 5.3.9, Font Awesome 4 and 5, Rubik font,
 theme.css / user.css / custom.css, jekyll-seo-tag, ShareThis, Google
 Analytics, and three.js + vanta.js for the animated home-page hero), the fixed
 top navigation, the page content, the newsletter band, the footer and the
-scripts (jQuery, user.js, Tether, Bootstrap, Masonry, theme.js).
+scripts (jQuery, user.js, Bootstrap bundle, Masonry, theme.js).
 
 Reads: site.baseurl, site.name, site.description, site.logo, site.sharethis,
 site.google_analytics, site.time; page.title, page.description and
@@ -30,8 +30,8 @@ always included, even when site.google_analytics is empty.
     <meta name="description" content="{{ page.description }}">
     {% endif %}
     <link rel="stylesheet"
-          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css"
-          integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
           crossorigin="anonymous">
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
           rel="stylesheet">
@@ -76,13 +76,7 @@ endcapture %}
 
 <!-- Begin Menu Navigation
 ================================================== -->
-<header class="navbar navbar-toggleable-md navbar-light bg-white fixed-top mediumnavigation">
-    <button class="navbar-toggler navbar-toggler-right" type="button"
-            data-toggle="collapse" data-target="#navbarsWow"
-            aria-controls="navbarsWow" aria-expanded="false"
-            aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
+<header class="navbar navbar-expand-lg bg-white fixed-top mediumnavigation">
     <div class="container">
 
         <!-- Begin Logo -->
@@ -95,11 +89,18 @@ endcapture %}
         </a>
         <!-- End Logo -->
 
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarsWow"
+                aria-controls="navbarsWow" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
         <!-- Begin Menu -->
         <div class="collapse navbar-collapse" id="navbarsWow">
 
             <!-- Begin Menu -->
-            <ul class="navbar-nav ml-auto">
+            <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
                     <a class="nav-link" href="{{ site.baseurl }}/theme-setup/">Theme
                         Setup</a>
@@ -161,14 +162,14 @@ endcapture %}
             <div class="row justify-content-center">
                 <div class="col-md-8">
                     <h3>Newsletter for Developers</h3>
-                    <center><p>A handpicked selection of recommended
+                    <p class="text-center">A handpicked selection of recommended
                         tech-related articles, updates about the latest apps &
                         technologies, inspiration from global and unique sources
-                        delivered directly to your inbox.</p></center>
+                        delivered directly to your inbox.</p>
                     <a class="btn btn-primary btn-lg" href="" target="_blank">Sign
                         Up</a>
                 </div>
-                <div class="col-md-4 text-right footersocial">
+                <div class="col-md-4 text-end footersocial">
                     <h5>Connect with me</h5>
                     <a href="#" target="_blank"><i
                             class="fab fa-facebook"></i></a>
@@ -238,14 +239,14 @@ endcapture %}
             </div>
 
             <div class="copyright">
-                <p class="pull-left">
+                <p class="float-start">
                     Made with Love in <a href="https://jekyllrb.com"
                                          target="_blank"><img
                         src="/assets/images/jekyll.png" width="32px"
                         height="32px"/></a>
                     Copyright © {{ site.name }} - {{ site.time | date: "%Y" }}
                 </p>
-                <p class="pull-right">
+                <p class="float-end">
                     <!-- Please, leave credit to author unless you own a commercial license: https://www.wowthemes.net/freebies-license/ -->
                     <a target="_blank"
                        href="https://www.wowthemes.net/free-jekyll-template-affiliates/">"Affiliate
@@ -267,12 +268,8 @@ endcapture %}
 
 <script src="{{ site.baseurl }}/assets/js/jquery.min.js"></script>
 <script src="{{ site.baseurl }}/assets/js/user.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js"
-        integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb"
-        crossorigin="anonymous"></script>
-
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"
-        integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn"
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>
 
 <script src="{{ site.baseurl }}/assets/js/ie10-viewport-bug-workaround.js"></script>

@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Home
+pagination:
+  enabled: true
 ---
 </div>
 </div>
@@ -20,6 +22,14 @@ title: Home
     </div>
 </section>
 
+<!-- three.js and vanta.js are only needed for this hero, so they load here
+     rather than on every page. vanta 0.5.24 supports three.js up to r134. -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"
+        integrity="sha384-9EQoUIJYrv09/oYhSxnw1VpLcfPw3BM9dE7+D/3wGUPeLLa7F9Z6OAoD+i/M6FK9"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"
+        integrity="sha384-L0sjdcIWJ156WmvbxIBHx79j1WrCqANCyw456nl/aPWSYiHNywEU2VIAcbSJeIiX"
+        crossorigin="anonymous"></script>
 <script>
   VANTA.NET({
     el: ".intro",
@@ -68,7 +78,7 @@ title: Home
                 <div class="section-title">
                     <h2><span>Blog Posts</span></h2>
                 </div>
-                <div class="masonrygrid row listrecent">
+                <div class="post-grid listrecent">
                     {% for post in paginator.posts %}
                     {% unless post.featured == true %}
                     {% include postbox.html %}

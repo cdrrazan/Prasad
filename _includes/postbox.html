@@ -1,5 +1,5 @@
 {%- comment -%}
-Post card for the Masonry grid on the home page (index.html) and the category
+Post card for the post grid (.post-grid, a CSS grid) on the home page (index.html) and the category
 archives (archive.html).
 
 Expects `post` in scope. Reads post.url, post.cover, post.title,
@@ -9,14 +9,14 @@ supplies image, display_name and web).
 <!-- begin post -->
 {% assign author = site.authors[post.author] %}
 
-<div class="col-md-6 grid-item">
+<div class="grid-item">
     <div class="card">
         <a href="{{ post.url | absolute_url }}">
             {% if post.cover %} <img class="img-fluid"
                                      src="{{ site.baseurl }}/{{ post.cover }}"
                                      alt="{{ post.title }}"> {% endif %}
         </a>
-        <div class="card-block">
+        <div class="card-body">
             <h2 class="card-title"><a href="{{ post.url | absolute_url }}">{{
                 post.title }}</a></h2>
             <h4 class="card-text">{{ post.excerpt | strip_html |
@@ -37,7 +37,7 @@ supplies image, display_name and web).
                     <span class="post-read-more"><a
                             href="{{ post.url | absolute_url }}"
                             title="Read Story"><i
-                            class="fa fa-link"></i></a></span>
+                            class="fa-solid fa-link" aria-hidden="true"></i></a></span>
                     <div class="clearfix"></div>
                 </div>
             </div>

@@ -1,5 +1,6 @@
 # Builds the theme's demo site on every push and pull request.
-# The theme has no test suite yet, so a clean production build is the check.
+# Runs the RSpec suite (which builds the site and checks the generated HTML)
+# and a clean production build.
 name: CI
 
 on:
@@ -11,20 +12,27 @@ on:
 permissions:
   contents: read
 
+# The Gemfile's :test group is optional; include it so the specs can run.
+env:
+  BUNDLE_WITH: test
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      # Latest Ruby 3.2.x, matching .ruby-version's minor version. The exact
-      # 3.2.2 in .ruby-version has no prebuilt binary for the current
-      # ubuntu-latest image. bundler-cache runs `bundle install` (frozen to
-      # Gemfile.lock) and caches the gems.
+      # Latest Ruby 3.4.x, matching .ruby-version's minor version, so CI
+      # doesn't wait for a prebuilt binary of the exact patch release.
+      # bundler-cache runs `bundle install` (frozen to Gemfile.lock) and
+      # caches the gems.
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
+          ruby-version: '3.4'
           bundler-cache: true
+
+      - name: Run specs
+        run: bundle exec rspec
 
       - name: Build site
         run: bundle exec jekyll build

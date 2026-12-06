@@ -5,17 +5,17 @@ The form action is "#": point it (and the field names) at your newsletter
 provider's sign-up endpoint.
 {%- endcomment -%}
 <div id="embed">
-    <center>Get our weekly tech info and updates.</center>
+    <p class="text-center">Get our weekly tech info and updates.</p>
     <br>
     <form action="#" method="post" id="form" name="form" target="_blank">
-        <div class="form-group">
+        <div class="mb-3">
             <label for="member_email"><b>Email address</b></label>
             <input class="form-field" placeholder="Your email address..."
                    type="email" name="member[email]" id="member_email">
         </div>
         <div class="form-actions">
             <input type="submit" value="Subscribe" name="member[subscribe]"
-                   class="btn btn-primary btn-lg btn-block" id="member_submit">
+                   class="btn btn-primary btn-lg w-100" id="member_submit">
         </div>
     </form>
 </div>

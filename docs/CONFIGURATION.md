@@ -11,14 +11,14 @@ Everything Prasad reads from `_config.yml` (`site.*`) and from page or post fron
 | `name` | `John Doe` | `default.html` | yes | Site name: page `<title>` suffix, logo alt text, footer copyright |
 | `description` | `Just another website` | `default.html`, jekyll-seo-tag | recommended | Site tagline and default meta description |
 | `logo` | `/assets/images/logo.png` | `default.html`, jekyll-seo-tag | no | See [note 1](#notes) |
-| `paginate` | `6` | jekyll-paginate | yes | Posts per page on the home page |
+| `pagination` | `per_page: 6`, `permalink: '/page:num/'`, `indexpage: 'index'` | jekyll-paginate-v2 | yes | Home page pagination. `per_page` is the page size; keep `indexpage: 'index'` so the pages are written as `index.html` (and listed in the sitemap) |
 | `baseurl` | *(empty)* | every template | no | Path prefix when the site lives in a subfolder (e.g. `/blog`). Leave empty for a domain root; don't use `/` |
 | `url` | *(not set)* | `absolute_url`, `share.html`, jekyll-seo-tag, jekyll-feed | recommended | Full site URL, e.g. `https://example.com`. Without it, "absolute" links stay relative and social/feed URLs are incomplete |
-| `google_analytics` | `UA-103662447-9` | `default.html` | no | Universal Analytics ID. See [note 2](#notes) |
+| `google_analytics` | *(empty)* | `analytics.html` | no | GA4 measurement ID (`G-...`). See [note 2](#notes) |
 | `disqus` | *(empty)* | `disqus.html` | no | Disqus shortname; comments only load when set |
 | `sharethis` | *(empty)* | `default.html` | no | Raw HTML (the ShareThis `<script>` tag) inserted into `<head>`; the post layout provides the `sharethis-inline-share-buttons` container |
 | `authors` | `john: {...}` | `post.html`, `postbox.html`, `featuredbox.html` | if posts set `author` | Map of author keys; see [Authors](#authors) |
-| `plugins` | archives, paginate, seo-tag | Jekyll | yes | Plugins to load. jekyll-feed also loads because it is in the Gemfile's `:jekyll_plugins` group |
+| `plugins` | archives, feed, paginate-v2, seo-tag, sitemap | Jekyll | yes | Plugins to load |
 | `jekyll-archives` | categories → `archive` layout | jekyll-archives | yes | Generates `/category/NAME/` pages with `_layouts/archive.html` |
 | `markdown` / `highlighter` | `kramdown` / `rouge` | Jekyll | no | Markdown engine and code highlighter (colours in `_sass/syntax.scss`) |
 | `twitter`, `facebook` | demo handles | jekyll-seo-tag | no | Social card metadata; see the [jekyll-seo-tag docs](https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md) |
@@ -70,9 +70,10 @@ authors:
 
 1. **Logo:** `default.html` only shows the logo image when `logo` is literally `true`, and
    then uses `true` as the path. With a path (as in the demo), the text brand is shown.
-   The text brand itself is written directly in `default.html`.
-2. **Google Analytics:** the snippet is Universal Analytics (`analytics.js`), which Google
-   stopped processing in 2023; it is included on every page even when the ID is empty.
+   The text brand is the site `name`.
+2. **Google Analytics:** `analytics.html` adds GA4 (gtag.js) only when `google_analytics`
+   is set and the site is built with `JEKYLL_ENV=production`, so local previews aren't
+   tracked.
 3. **Things in the demo config that don't take effect:**
    - `permalinks: pretty`: Jekyll's key is `permalink` (singular), so posts use the default
      date URLs (`/blog/2017/03/15/name.html`).

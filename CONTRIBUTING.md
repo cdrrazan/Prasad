@@ -4,7 +4,7 @@ Thanks for helping improve Prasad! Bug reports, fixes, docs and new features are
 
 ## Getting set up
 
-You need **Ruby 3.2** (the exact version is in [`.ruby-version`](.ruby-version)) and Bundler.
+You need **Ruby 3.4** (the exact version is in [`.ruby-version`](.ruby-version)) and Bundler.
 
 ```bash
 git clone https://github.com/cdrrazan/prasad.git
@@ -26,7 +26,8 @@ The site is served at <http://localhost:4000> and rebuilds when you save a file.
 
 ## Pull requests
 
-1. Make sure the site builds: `bundle exec jekyll build` (this is what CI runs).
+1. Run the specs and build the site: `bundle exec rspec` and `bundle exec jekyll build`
+   (this is what CI runs).
 2. Check visual changes in a browser with `bundle exec jekyll serve`.
 3. Update the [README](README.md) or [`docs/`](docs/) if you add or change config keys,
    layouts, includes or front matter.
@@ -42,17 +43,28 @@ LF, 2-space indentation) and the conventions already in the code:
 |---|---|
 | Layouts and includes | `snake_case.html` (e.g. `related_posts.html`), with a Liquid `{%- comment -%}` header describing purpose and the variables it reads |
 | Liquid | Read settings from `site.*` (`_config.yml`) and `page.*` (front matter); don't hard-code URLs, prefix links with `{{ site.baseurl }}` |
-| JavaScript (`assets/js/theme.js`) | `camelCase` variables and functions, jQuery as already used |
+| JavaScript (`assets/js/theme.js`) | `camelCase` variables and functions, plain JavaScript (no jQuery) |
 | CSS | Put theme customisations in `assets/css/user.css`; leave the vendored `theme.css` and minified libraries untouched |
 
-Third-party files (`jquery.min.js`, `search.js` (Simple-Jekyll-Search),
-`masonry.pkgd.min.js`, `ie10-viewport-bug-workaround.js`, `lunr.js`, `theme.css`)
+Third-party files (`search.js` (Simple-Jekyll-Search),
+`lunr.js`, `theme.css`)
 are vendored; update them only by replacing them with a new upstream release.
 
 ## Tests
 
-The theme has no automated test suite yet. A successful `bundle exec jekyll build`
-with no new warnings is the minimum check; CI runs it on every push and pull request.
+The specs in `spec/` use RSpec and Nokogiri. They build the site with Jekyll into a
+temporary directory (once per configuration they need) and check the generated files:
+pages, feed, sitemap, pagination, the CDN assets and their SRI attributes, and the
+analytics and Disqus snippets with and without their config keys.
+
+```bash
+bundle config set --local with test   # once: the :test group is optional
+bundle install
+bundle exec rspec
+```
+
+CI runs the specs and a production `bundle exec jekyll build` on every push and pull
+request. Add or update a spec when you change a layout, include or config key.
 
 ## Reporting bugs and security issues
 

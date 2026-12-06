@@ -15,6 +15,11 @@ body {
 
 a {
     color: #fff;
+    text-decoration: none;
+}
+
+a:hover, a:focus {
+    text-decoration: underline;
 }
 
 a, a:hover {
@@ -134,7 +139,7 @@ section.recent-posts {
     border-right: 1px solid #eee;
 }
 
-.navbar-toggleable-md .navbar-nav .nav-link {
+.mediumnavigation .navbar-nav .nav-link {
     margin-left: 1rem;
     font-weight: 500;
     color: #000;
@@ -143,7 +148,7 @@ section.recent-posts {
     font-size: 0.94em;
 }
 
-.navbar-toggleable-md .navbar-nav .nav-link.highlight {
+.mediumnavigation .navbar-nav .nav-link.highlight {
     background: #6FD350;
     color: #fff;
     border-radius: 4px;
@@ -158,15 +163,6 @@ section.recent-posts {
 }
 
 
-.navbar-toggleable-md .navbar-nav .nav-link {
-    margin-left: 1rem;
-    font-weight: 500;
-    color: #000;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 0.94em;
-}
-
 .mediumnavigation .dropdown-menu {
     margin: 0 0 15px 0;
     box-shadow: none;
@@ -180,18 +176,6 @@ section.recent-posts {
         margin: 15px 0;
     }
 
-}
-
-@media (min-width: 576px) {
-    .card-columns.listfeaturedtag {
-        -webkit-column-count: 2;
-        -moz-column-count: 2;
-        column-count: 2;
-    }
-}
-
-.card-columns .card {
-    margin-bottom: 20px;
 }
 
 .listfeaturedtag .wrapthumbnail {
@@ -215,7 +199,7 @@ section.recent-posts {
     border-top-left-radius: 2px;
 }
 
-.listfeaturedtag .card-block {
+.listfeaturedtag .card-body {
     padding-left: 0;
 }
 
@@ -242,12 +226,34 @@ section.recent-posts {
     font-weight: 400;
 }
 
+/* Bootstrap 4 gave every column position: relative; Bootstrap 5 doesn't, and
+   the absolutely positioned footer below needs its column as the anchor. */
+.listfeaturedtag .col-md-7 {
+    position: relative;
+}
+
 .listfeaturedtag .wrapfooter {
     position: absolute;
     bottom: 20px;
     font-size: 12px;
     display: block;
     width: 85%;
+}
+
+/* Post cards on the home page and category archives: one column on phones,
+   two from the md breakpoint. Cards keep their own height (align-items: start)
+   and their 30px bottom margin provides the row gap. */
+.post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 30px;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .post-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .listrecent .wrapfooter {
@@ -629,7 +635,7 @@ blockquote {
         margin-top: 30px;
     }
 
-    .listfeaturedtag .card-block {
+    .listfeaturedtag .card-body {
         padding: 20px;
     }
 }
@@ -733,8 +739,14 @@ a.btn {
 }
 
 .btn-primary {
-    background-color: #675bff;
-    border-color: #675bff;
+    --bs-btn-bg: #675bff;
+    --bs-btn-border-color: #675bff;
+    --bs-btn-hover-bg: #5549e6;
+    --bs-btn-hover-border-color: #5549e6;
+    --bs-btn-active-bg: #4b40cc;
+    --bs-btn-active-border-color: #4b40cc;
+    --bs-btn-disabled-bg: #675bff;
+    --bs-btn-disabled-border-color: #675bff;
 }
 
 .btn.follow {
@@ -1095,7 +1107,7 @@ iframe {
 }
 
 @media (max-width: 991px) {
-    .navbar-toggleable-md .navbar-nav .nav-link {
+    .mediumnavigation .navbar-nav .nav-link {
         margin-left: 0;
         margin-top: 10px;
     }
@@ -1128,7 +1140,7 @@ iframe {
         max-width: 100%;
     }
 
-    .copyright .pull-left, .copyright .pull-right {
+    .copyright .float-start, .copyright .float-end {
         float: none;
     }
 
@@ -1141,7 +1153,7 @@ iframe {
         margin-top: 1rem;
     }
 
-    .form-group .col-md-6:first-child {
+    .contact-form .col-md-6:first-child {
         margin-bottom: 1rem;
     }
 

@@ -25,6 +25,7 @@ authors:
 # Plugins
 plugins:
   - jekyll-archives
+  - jekyll-feed
   - jekyll-paginate
   - jekyll-seo-tag
 

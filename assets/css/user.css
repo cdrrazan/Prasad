@@ -1,3 +1,10 @@
+/*
+ * User overrides for the Prasad theme. Loaded after theme.css (the base
+ * stylesheet from the upstream theme), so rules here win; put your own
+ * customisations in this file rather than editing theme.css.
+ * The .lunrsearchresult rules below style lunr.js results; the current search
+ * (Simple-Jekyll-Search) does not use them.
+ */
 .lunrsearchresult .title {
     color: #d9230f;
 }

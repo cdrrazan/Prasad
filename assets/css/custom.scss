@@ -2,6 +2,15 @@
 # Lets add a comment to make this file sass-y.
 # Change this file for any custom CSS.
 ---
+// Compiled by Jekyll to /assets/css/custom.css (loaded last by
+// _layouts/default.html, after theme.css and user.css). The front matter
+// dashes above are required for Jekyll to process this file.
+//
+// Where to customise:
+//   - plain CSS overrides: assets/css/user.css
+//   - code-block colours:  _sass/syntax.scss
+//   - Sass rules:          add them below, or add a partial in _sass/ and @use it
+//
 // Import partials from `sass_dir` (defaults to `_sass`)
 
 @use "syntax" as *;

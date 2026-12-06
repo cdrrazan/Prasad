@@ -12,3 +12,10 @@ _site/
 
 # Cache
 .jekyll-cache/
+
+# Bundler (local installs: bundle config set --local path vendor/bundle)
+vendor/
+.bundle/
+
+# Jekyll incremental build metadata
+.jekyll-metadata

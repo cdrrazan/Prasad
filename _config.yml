@@ -84,3 +84,5 @@ exclude:
   - docs/
   - demo/
   - demo.png
+  - spec/
+  - .rspec

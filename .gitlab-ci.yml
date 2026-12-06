@@ -12,6 +12,7 @@ before_script:
 test:
   stage: test
   script:
+  - bundle exec rspec
   - bundle exec jekyll build -d test
   artifacts:
     paths:

@@ -26,7 +26,8 @@ The site is served at <http://localhost:4000> and rebuilds when you save a file.
 
 ## Pull requests
 
-1. Make sure the site builds: `bundle exec jekyll build` (this is what CI runs).
+1. Run the specs and build the site: `bundle exec rspec` and `bundle exec jekyll build`
+   (this is what CI runs).
 2. Check visual changes in a browser with `bundle exec jekyll serve`.
 3. Update the [README](README.md) or [`docs/`](docs/) if you add or change config keys,
    layouts, includes or front matter.
@@ -51,8 +52,17 @@ are vendored; update them only by replacing them with a new upstream release.
 
 ## Tests
 
-The theme has no automated test suite yet. A successful `bundle exec jekyll build`
-with no new warnings is the minimum check; CI runs it on every push and pull request.
+The specs in `spec/` use RSpec and Nokogiri. They build the site with Jekyll into a
+temporary directory (once per configuration they need) and check the generated files:
+pages, feed, sitemap, pagination, the CDN assets and their SRI attributes, and the
+analytics and Disqus snippets with and without their config keys.
+
+```bash
+bundle exec rspec
+```
+
+CI runs the specs and a production `bundle exec jekyll build` on every push and pull
+request. Add or update a spec when you change a layout, include or config key.
 
 ## Reporting bugs and security issues
 

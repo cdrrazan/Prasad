@@ -1,5 +1,6 @@
 # Builds the theme's demo site on every push and pull request.
-# The theme has no test suite yet, so a clean production build is the check.
+# Runs the RSpec suite (which builds the site and checks the generated HTML)
+# and a clean production build.
 name: CI
 
 on:
@@ -25,6 +26,9 @@ jobs:
         with:
           ruby-version: '4.0'
           bundler-cache: true
+
+      - name: Run specs
+        run: bundle exec rspec
 
       - name: Build site
         run: bundle exec jekyll build

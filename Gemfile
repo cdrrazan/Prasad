@@ -7,4 +7,5 @@ group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.18"
   gem "jekyll-paginate"
   gem "jekyll-seo-tag", "~> 2.9"
+  gem "jekyll-sitemap", "~> 1.4"
 end

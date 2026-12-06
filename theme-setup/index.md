@@ -6,7 +6,7 @@ comments: true
 
 Prasad is the modified form of Affiliates Jekyll Theme.
 
-- **Demo:** https://prasad.cdrrazan.com
+- **Demo:** https://prasad.theme.rsynk.com
 
 >You can view the full live site using this theme <a href="https://cdrrazan.com" target="_blank">
 >HERE.</a> <br>
@@ -18,8 +18,9 @@ Prasad is the modified form of Affiliates Jekyll Theme.
 <h3> Features </h3>
 
 - Built for Jekyll
-> Built in version 3.8.5
-- Compatible with Github, Gitlab and Netlify Pages
+> Built for Jekyll 4.3
+- Works on GitLab Pages, Netlify and GitHub Pages
+> GitHub Pages needs a GitHub Actions build: its default build doesn't support Jekyll 4 or jekyll-archives
 - Featured Posts
 - Index Pagination
 - Post Categories
@@ -29,7 +30,7 @@ Prasad is the modified form of Affiliates Jekyll Theme.
 > compatible with netlify and gitlab pages
 - Integrations:
     - Disqus Comments
-    - Google Analaytics
+    - Google Analytics
     - Sharethis Integration
     - Formspree.io Contact
 - Design Features:
@@ -47,29 +48,28 @@ Prasad is the modified form of Affiliates Jekyll Theme.
 Let's move on to using Prasad template in Jekyll:
 
 [Download](https://github.com/cdrrazan/prasad/archive/master.zip) or Fork *cdrrazan/prasad*.
-- In your local project, open <code>_config.yml</code>. If your site is in root, for <code>baseurl</code>, make sure this is set to <code>baseurl: /</code>. Also, change your Google Analytics code, Disqus username, Authors, ShareThis code (https://www.sharethis.com/) etc.
+- In your local project, open <code>_config.yml</code>. If your site is served from the domain root, leave <code>baseurl</code> empty (as in the demo config); if it lives in a subfolder, set it to that path, e.g. <code>baseurl: /blog</code>. Also, change your Google Analytics code, Disqus username, Authors, ShareThis code (https://www.sharethis.com/) etc.
 
-- Prasad requires 3 plugins:
-    - <code>$ gem install jekyll-paginate</code>
-    - <code>$ gem install jekyll-archives</code>
-    - <code>$ gem install jekyll-seo-tag</code>
+- Prasad's plugins (jekyll-paginate, jekyll-archives, jekyll-seo-tag and jekyll-feed) are listed in the <code>Gemfile</code>. Install them with:
+    - <code>$ bundle install</code>
 
 - Locate the files and customize:
-    - header & footer in <code>default.html</code>.
+    - header & footer in <code>_layouts/default.html</code>.
     - homepage in <code>index.html</code>
     - contact form in <code>contact.html</code> (https://formspree.io/)
      > Suitable for any third party Contact form service provider.
-    - post sidebar in <code>includes/sidebar.html</code>
+    - post sidebar in <code>_includes/sidebar.html</code>
      > Suitable for Referral or Ads Code. You can make sidebar unsticky as well.
-    - sign up form in <code>includes/newsletter.html</code>
-    > Suitable for newsletter service. You can directly use the REVUE newsletter service from here.
-    - search blog in <code> Search/index.html </code>
-    > Theme uses Lunr.js for searching the blog.
+    - sign up form in <code>_includes/newsletter.html</code>
+    > Suitable for any newsletter service: point the form at your provider's sign-up endpoint.
+    - search box in <code>_includes/search.html</code>
+    > Theme uses Simple-Jekyll-Search to search the posts listed in <code>search.json</code>.
 
 - Start blogging by adding your .md files in <code>_posts</code>. You will see in examples in the download.
 - YAML front matter
     - post featured - <code>featured:true</code>
-    - post featured image - <code>image: assets/images/mypic.jpg</code>
+    - post cover image - <code>cover: assets/images/mypic.jpg</code>
+    > <code>image</code> is only used by jekyll-seo-tag for social previews
     - page comments - <code>comments:true</code>
     > Can setup multiple commenting system as well.
     - meta description (optional) - <code>description: "this is my meta description"</code>
@@ -83,7 +83,7 @@ layout: post
 title:  "We all wait for summer"
 author: john
 categories: [ Jekyll, tutorial ]
-image: assets/images/1.jpg
+cover: assets/images/1.jpg
 featured: true
 permalink: /blog/permalinks-setup/
 ---

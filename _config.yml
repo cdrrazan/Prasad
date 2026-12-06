@@ -4,7 +4,6 @@ description: Just another website
 meta_description: Just another website
 logo: /assets/images/logo.png
 favicon: /assets/images/favicon.ico
-paginate: 6
 baseurl:
 email: 'hello@john.doe'
 google_analytics: UA-103662447-9
@@ -26,11 +25,20 @@ authors:
 plugins:
   - jekyll-archives
   - jekyll-feed
-  - jekyll-paginate
+  - jekyll-paginate-v2
   - jekyll-seo-tag
   - jekyll-sitemap
 
 permalinks: pretty
+
+# Pagination (jekyll-paginate-v2). Pages opt in with `pagination: enabled: true`
+# in their front matter; index.html does. Pages after the first are /page2/,
+# /page3/... (the same URLs jekyll-paginate used).
+pagination:
+  enabled: true
+  per_page: 6
+  permalink: '/page:num/'
+  sort_reverse: true
 
 # Archives
 jekyll-archives:

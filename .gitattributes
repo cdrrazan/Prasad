@@ -10,7 +10,6 @@
 *.woff binary
 
 # Third-party files shipped with the theme; keep them out of GitHub language stats.
-assets/js/jquery.min.js                     linguist-vendored
 assets/js/lunr.js                           linguist-vendored
 assets/js/search.js                         linguist-vendored
 # Base stylesheet inherited from the upstream WowThemes Affiliates theme.

@@ -42,10 +42,10 @@ LF, 2-space indentation) and the conventions already in the code:
 |---|---|
 | Layouts and includes | `snake_case.html` (e.g. `related_posts.html`), with a Liquid `{%- comment -%}` header describing purpose and the variables it reads |
 | Liquid | Read settings from `site.*` (`_config.yml`) and `page.*` (front matter); don't hard-code URLs, prefix links with `{{ site.baseurl }}` |
-| JavaScript (`assets/js/theme.js`) | `camelCase` variables and functions, jQuery as already used |
+| JavaScript (`assets/js/theme.js`) | `camelCase` variables and functions, plain JavaScript (no jQuery) |
 | CSS | Put theme customisations in `assets/css/user.css`; leave the vendored `theme.css` and minified libraries untouched |
 
-Third-party files (`jquery.min.js`, `search.js` (Simple-Jekyll-Search),
+Third-party files (`search.js` (Simple-Jekyll-Search),
 `lunr.js`, `theme.css`)
 are vendored; update them only by replacing them with a new upstream release.
 

@@ -1,8 +1,6 @@
 # Prasad: Jekyll Theme for Developer Portfolios and Blogs
 
-<a href="https://jekyll-themes.com">
-    <img src="https://img.shields.io/badge/featured%20on-JT-red.svg" height="20" alt="Jekyll Themes Shield" >
-</a>
+[![Featured on Jekyll Themes](https://img.shields.io/badge/featured%20on-JT-red.svg)](https://jekyll-themes.com)
 [![CI](https://github.com/cdrrazan/prasad/actions/workflows/ci.yml/badge.svg)](https://github.com/cdrrazan/prasad/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Jekyll 4.4](https://img.shields.io/badge/jekyll-4.4-red.svg)](https://jekyllrb.com)

@@ -58,6 +58,8 @@ pages, feed, sitemap, pagination, the CDN assets and their SRI attributes, and t
 analytics and Disqus snippets with and without their config keys.
 
 ```bash
+bundle config set --local with test   # once: the :test group is optional
+bundle install
 bundle exec rspec
 ```
 

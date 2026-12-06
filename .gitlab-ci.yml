@@ -5,6 +5,8 @@ image: ruby:3.4
 
 variables:
   JEKYLL_ENV: production
+  # The Gemfile's :test group is optional; include it so the specs can run.
+  BUNDLE_WITH: test
 
 before_script:
 - bundle install

@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+# The Gemfile's :test group is optional; include it so the specs can run.
+env:
+  BUNDLE_WITH: test
+
 jobs:
   build:
     runs-on: ubuntu-latest

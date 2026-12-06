@@ -100,6 +100,8 @@ Run the specs, which build the site and check the generated HTML, feed, sitemap 
 pagination:
 
 ```bash
+bundle config set --local with test   # once: the :test group is optional
+bundle install
 bundle exec rspec
 ```
 

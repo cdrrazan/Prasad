@@ -1,0 +1,17 @@
+{%- comment -%}
+Google Analytics 4 (gtag.js). Included in the <head> by default.html.
+
+Reads site.google_analytics: your GA4 measurement ID (it starts with "G-"),
+set as `google_analytics:` in _config.yml. Nothing is output when the ID is
+empty or when the site isn't built with JEKYLL_ENV=production, so local
+previews don't record visits.
+{%- endcomment -%}
+{%- if site.google_analytics and jekyll.environment == "production" -%}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics | url_encode }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', {{ site.google_analytics | jsonify }});
+</script>
+{%- endif -%}

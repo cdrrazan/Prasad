@@ -6,7 +6,7 @@ logo: /assets/images/logo.png
 favicon: /assets/images/favicon.ico
 baseurl:
 email: 'hello@john.doe'
-google_analytics: UA-103662447-9
+google_analytics: # GA4 measurement ID (G-...); analytics load only when set
 disqus:
 sharethis:
 

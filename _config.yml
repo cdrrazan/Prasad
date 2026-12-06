@@ -38,6 +38,7 @@ pagination:
   enabled: true
   per_page: 6
   permalink: '/page:num/'
+  indexpage: 'index'
   sort_reverse: true
 
 # Archives

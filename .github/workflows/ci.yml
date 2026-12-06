@@ -18,13 +18,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Latest Ruby 4.0.x, matching .ruby-version's minor version, so CI
+      # Latest Ruby 3.4.x, matching .ruby-version's minor version, so CI
       # doesn't wait for a prebuilt binary of the exact patch release.
       # bundler-cache runs `bundle install` (frozen to Gemfile.lock) and
       # caches the gems.
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '3.4'
           bundler-cache: true
 
       - name: Run specs

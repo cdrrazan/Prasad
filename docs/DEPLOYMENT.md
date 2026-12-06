@@ -23,7 +23,7 @@ Its build settings live in the Cloudflare dashboard, not in this repository. Kee
 
 ## GitLab Pages (`.gitlab-ci.yml`)
 
-The included pipeline uses the `ruby:4.0` image and runs `bundle install` before each job:
+The included pipeline uses the `ruby:3.4` image and runs `bundle install` before each job:
 
 | Job | Runs on | Command | Result |
 |---|---|---|---|

@@ -64,7 +64,7 @@ paginated post cards in a CSS grid, category archives, search, Disqus comments a
 
 | Component | Version |
 |---|---|
-| Ruby | 4.0 (`.ruby-version`: 4.0.10) |
+| Ruby | 3.4 (`.ruby-version`: 3.4.13; also runs on 4.0) |
 | Jekyll | 4.4.1 |
 | jekyll-archives / jekyll-paginate-v2 / jekyll-seo-tag / jekyll-feed / jekyll-sitemap | 2.3.0 / 3.0.0 / 2.9.1 / 0.18.0 / 1.4.0 |
 | kramdown / Rouge / Dart Sass (sass-embedded) | 2.6.1 / 4.7.0 / 1.108.2 |
@@ -76,7 +76,7 @@ paginated post cards in a CSS grid, category archives, search, Disqus comments a
 
 ## Getting started
 
-**Prerequisites:** Ruby 4.0 and Bundler.
+**Prerequisites:** Ruby 3.4 (or 4.0) and Bundler.
 
 ```bash
 git clone https://github.com/cdrrazan/prasad.git my-site

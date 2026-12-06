@@ -27,7 +27,8 @@ No versions have been tagged yet.
 
 - **Bootstrap 4.0.0-alpha.6 → 5.3.9** (CSS and JS bundle from jsDelivr with SRI). Markup and
   `theme.css` migrated to Bootstrap 5 classes and `data-bs-*` attributes.
-- **Ruby 3.2 → 4.0** (`.ruby-version` 4.0.10, GitHub Actions 4.0.x, GitLab `ruby:4.0`).
+- **Ruby 3.2 → 3.4** (`.ruby-version` 3.4.13, GitHub Actions 3.4.x, GitLab `ruby:3.4`). The site
+  and specs also run on Ruby 4.0.
 - Jekyll 4.3.4 → 4.4.1, jekyll-feed 0.18.0, jekyll-seo-tag 2.9.1, kramdown 2.6.1,
   Rouge 4.7.0, sass-embedded 1.108.2, Bundler 4.1.1.
 - jekyll-paginate replaced by jekyll-paginate-v2 (config under `pagination:`; same `/pageN/` URLs).

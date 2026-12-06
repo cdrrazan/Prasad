@@ -18,7 +18,7 @@ Prasad is the modified form of Affiliates Jekyll Theme.
 <h3> Features </h3>
 
 - Built for Jekyll
-> Built for Jekyll 4.4 and Ruby 4.0
+> Built for Jekyll 4.4 and Ruby 3.4
 - Works on GitLab Pages, Netlify and GitHub Pages
 > GitHub Pages needs a GitHub Actions build: its default build doesn't support Jekyll 4 or jekyll-archives
 - Featured Posts

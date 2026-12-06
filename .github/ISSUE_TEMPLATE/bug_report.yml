@@ -38,7 +38,7 @@ body:
     attributes:
       label: Ruby and Jekyll versions
       description: Output of `ruby -v` and `bundle exec jekyll -v`
-      placeholder: ruby 4.0.10, jekyll 4.4.1
+      placeholder: ruby 3.4.13, jekyll 4.4.1
   - type: input
     id: browser
     attributes:

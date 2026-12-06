@@ -1,7 +1,7 @@
 # This file is a template, and might need editing before it works on your project.
 # Template project: https://gitlab.com/pages/jekyll
 # Docs: https://docs.gitlab.com/ce/pages/
-image: ruby:4.0
+image: ruby:3.4
 
 variables:
   JEKYLL_ENV: production

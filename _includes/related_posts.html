@@ -1,3 +1,10 @@
+{%- comment -%}
+Related posts under a blog post (included by post.html).
+
+For each of the post's categories that has more than one post, lists up to 6
+posts from site.categories, skipping the current page. Reads
+page.categories, page.url, site.categories and site.baseurl.
+{%- endcomment -%}
 {% for category in page.categories %}
   {% assign moreThanOneInCategory = false %}
   {% assign posts = site.categories[category] %}

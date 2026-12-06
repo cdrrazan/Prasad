@@ -1,3 +1,12 @@
+{%- comment -%}
+Newer / Older links and "Page X of Y" for the paginated home page
+(jekyll-paginate; page size is `paginate` in _config.yml). Included by
+index.html.
+
+Reads paginator.previous_page, paginator.previous_page_path,
+paginator.next_page, paginator.next_page_path, paginator.page,
+paginator.total_pages and site.baseurl.
+{%- endcomment -%}
 <nav class="pagination" role="pagination">
     {% if paginator.previous_page %}
     {% if paginator.previous_page == 1 %}

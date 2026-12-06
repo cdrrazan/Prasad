@@ -1,3 +1,10 @@
+{%- comment -%}
+Disqus comment thread. Included by post.html (always) and page.html (when
+the page sets `comments: true`).
+
+Reads site.disqus: your Disqus shortname, set as `disqus:` in _config.yml.
+Without it the embed script cannot load and no comments are shown.
+{%- endcomment -%}
 <section class="disqus">
     <div id="disqus_thread"></div>
     <script type="text/javascript">

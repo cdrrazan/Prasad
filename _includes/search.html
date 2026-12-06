@@ -1,3 +1,11 @@
+{%- comment -%}
+Search box shown in sidebar.html.
+
+Uses Simple-Jekyll-Search (assets/js/search.js) to filter /search.json in the
+browser as you type. Note: the script and JSON paths are root-relative and do
+not use site.baseurl, so search only works when the site is served from the
+domain root.
+{%- endcomment -%}
 <!-- HTML Elements for Search -->
 <div id="search-container">
     <input type="text" style="width: 100%;

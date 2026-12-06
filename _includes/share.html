@@ -1,3 +1,10 @@
+{%- comment -%}
+Social share links (Facebook, Google+, Twitter, Pinterest, LinkedIn).
+
+Not included by any layout; add an include of share.html where you want it.
+Reads site.url, site.title, page.url, page.title and page.image.
+Note: Google+ was shut down in 2019, so that link no longer works.
+{%- endcomment -%}
 <h3> Share this </h3>
 <a class="share-button facebook"
    href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{page.url }}"

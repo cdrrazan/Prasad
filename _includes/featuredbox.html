@@ -1,3 +1,11 @@
+{%- comment -%}
+Card for a featured post on the home page. index.html includes it for every
+post whose front matter sets `featured: true`.
+
+Expects `post` in scope. Reads post.url, post.title, post.excerpt,
+post.cover, post.date and post.author (a key into site.authors, which
+supplies image, display_name and web).
+{%- endcomment -%}
 <!-- begin post -->
 {% assign author = site.authors[post.author] %}
 <div class="col-sm-6">

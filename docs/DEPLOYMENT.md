@@ -1,7 +1,8 @@
 # Deployment
 
 Prasad builds to a static site in `_site/` with `bundle exec jekyll build`. Any static
-host works; the repository ships configuration for GitLab Pages.
+host works. The live demo is on Cloudflare Pages, and the repository ships
+configuration for GitLab Pages.
 
 ## Build locally
 
@@ -12,6 +13,13 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 Set `url` (and `baseurl` if the site lives in a subfolder) in `_config.yml` first; see
 [CONFIGURATION.md](CONFIGURATION.md).
+
+## Cloudflare Pages (live demo)
+
+The demo at https://prasad.theme.rsynk.com is deployed by Cloudflare Pages through its
+GitHub integration: every push to this repository shows a "Cloudflare Pages" check.
+Its build settings live in the Cloudflare dashboard, not in this repository. Keep
+`.ruby-version` in a version that the Cloudflare build image can install.
 
 ## GitLab Pages (`.gitlab-ci.yml`)
 

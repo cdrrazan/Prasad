@@ -1,6 +1,13 @@
 ---
 layout: default
 ---
+{%- comment -%}
+Layout for standalone pages (about, contact, theme-setup).
+Extends default.html.
+
+Shows page.title as the heading, then the content. Adds Disqus comments
+(disqus.html, using site.disqus) when the front matter sets `comments: true`.
+{%- endcomment -%}
 <section>
     <div class="section-title">
         <center><h2><span>{{ page.title }}</span></h2></center>

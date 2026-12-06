@@ -1,3 +1,23 @@
+{%- comment -%}
+Base layout: every page renders inside it.
+
+Contains the <head> (Bootstrap 4.0.0-alpha.6, Font Awesome 4 and 5, Rubik font,
+theme.css / user.css / custom.css, jekyll-seo-tag, ShareThis, Google
+Analytics, and three.js + vanta.js for the animated home-page hero), the fixed
+top navigation, the page content, the newsletter band, the footer and the
+scripts (jQuery, user.js, Tether, Bootstrap, Masonry, theme.js).
+
+Reads: site.baseurl, site.name, site.description, site.logo, site.sharethis,
+site.google_analytics, site.time; page.title, page.description and
+page.layout (added to the body as class "layout-NAME").
+
+Customise: the navigation menu, newsletter band, social links and footer text
+are written directly in this file; edit them here.
+Note: the logo image is only used when site.logo is literally `true`; with a
+path (as in _config.yml) the text brand below is shown instead.
+Note: the analytics snippet is Universal Analytics (analytics.js) and is
+always included, even when site.google_analytics is empty.
+{%- endcomment -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>

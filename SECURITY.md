@@ -28,6 +28,6 @@ pushed to `master` and noted in the [CHANGELOG](CHANGELOG.md).
 
 The theme is static HTML, Liquid, CSS and JavaScript. Relevant reports include
 cross-site scripting through theme templates or `assets/js/`, and issues in the
-bundled or CDN-loaded third-party scripts (jQuery, Simple-Jekyll-Search,
-Masonry, Bootstrap, Tether, three.js, vanta.js). Vulnerabilities in Jekyll itself or its plugins should be
+bundled or CDN-loaded third-party scripts (Simple-Jekyll-Search, lunr.js,
+Bootstrap, Font Awesome, three.js, vanta.js). Vulnerabilities in Jekyll itself or its plugins should be
 reported to those projects.

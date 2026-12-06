@@ -4,7 +4,7 @@ Thanks for helping improve Prasad! Bug reports, fixes, docs and new features are
 
 ## Getting set up
 
-You need **Ruby 3.2** (the exact version is in [`.ruby-version`](.ruby-version)) and Bundler.
+You need **Ruby 4.0** (the exact version is in [`.ruby-version`](.ruby-version)) and Bundler.
 
 ```bash
 git clone https://github.com/cdrrazan/prasad.git

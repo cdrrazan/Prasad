@@ -5,14 +5,14 @@
 </a>
 [![CI](https://github.com/cdrrazan/prasad/actions/workflows/ci.yml/badge.svg)](https://github.com/cdrrazan/prasad/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Jekyll 4.3](https://img.shields.io/badge/jekyll-4.3-red.svg)](https://jekyllrb.com)
+[![Jekyll 4.4](https://img.shields.io/badge/jekyll-4.4-red.svg)](https://jekyllrb.com)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b.svg?logo=ko-fi&logoColor=white)](https://ko-fi.com/digitonX)
 
 > Prasad is a complete Jekyll theme designed for portfolio and blog for developers, developed from forked version of Affiliate Jekyll theme.
 
 **Prasad** is a free, MIT-licensed **Jekyll theme** that combines a developer **portfolio**
 home page (with an animated vanta.js hero) and a **blog**. It includes featured posts,
-paginated Masonry post cards, category archives, search, Disqus comments and SEO tags.
+paginated post cards in a CSS grid, category archives, search, Disqus comments and SEO tags.
 
 - **Live demo:** https://prasad.theme.rsynk.com
 - **Theme setup guide:** https://prasad.theme.rsynk.com/theme-setup/
@@ -49,32 +49,34 @@ paginated Masonry post cards, category archives, search, Disqus comments and SEO
 |---|---|
 | 🧑‍💻 | Portfolio home page with an animated three.js / vanta.js hero |
 | ⭐ | Featured posts row (`featured: true`) |
-| 🧱 | Paginated post cards in a Masonry grid (jekyll-paginate) |
+| 🧱 | Paginated post cards in a CSS grid (jekyll-paginate-v2) |
 | 🗂️ | Category links and archive pages at `/category/NAME/` (jekyll-archives) |
 | 🔗 | Related posts and previous/next links on every post |
 | 👤 | Multiple authors with an author box |
 | 🔎 | Client-side search (Simple-Jekyll-Search over `search.json`) |
 | 💬 | Disqus comments on posts, and opt-in on pages |
-| 📈 | SEO tags (jekyll-seo-tag), RSS feed, sitemap |
+| 📈 | SEO tags (jekyll-seo-tag), Atom feed (jekyll-feed), sitemap and robots.txt (jekyll-sitemap) |
 | 📨 | Newsletter sign-up form and contact form, ready for any provider |
-| 🎨 | Bootstrap 4, Font Awesome, Rouge syntax highlighting |
+| 🎨 | Bootstrap 5, Font Awesome 7, Rouge syntax highlighting, no jQuery |
+| 📊 | Google Analytics 4, only in production builds and only when configured |
 
 ## Tech stack
 
 | Component | Version |
 |---|---|
-| Ruby | 3.2 (`.ruby-version`: 3.2.2) |
-| Jekyll | 4.3.4 |
-| jekyll-archives / jekyll-paginate / jekyll-seo-tag / jekyll-feed | 2.3.0 / 1.1.0 / 2.8.0 / 0.17.0 |
-| kramdown / Rouge / Dart Sass (sass-embedded) | 2.5.1 / 4.5.1 / 1.83.4 |
-| Bootstrap (CDN) | 4.0.0-alpha.6 |
-| jQuery (bundled) | 3.2.1 |
-| Masonry / Simple-Jekyll-Search (bundled) | 4.2.0 / 1.7.2 |
-| three.js / vanta.js (CDN) | r121 / latest |
+| Ruby | 4.0 (`.ruby-version`: 4.0.10) |
+| Jekyll | 4.4.1 |
+| jekyll-archives / jekyll-paginate-v2 / jekyll-seo-tag / jekyll-feed / jekyll-sitemap | 2.3.0 / 3.0.0 / 2.9.1 / 0.18.0 / 1.4.0 |
+| kramdown / Rouge / Dart Sass (sass-embedded) | 2.6.1 / 4.7.0 / 1.108.2 |
+| Bootstrap, CSS and JS bundle (CDN) | 5.3.9 |
+| Font Awesome Free (CDN) | 7.3.1 |
+| Simple-Jekyll-Search / lunr.js (bundled) | 1.7.2 / 2.3.9 |
+| three.js / vanta.js (CDN, home page only) | r134 / 0.5.24 |
+| RSpec / Nokogiri (specs) | 3.13 / 1.19 |
 
 ## Getting started
 
-**Prerequisites:** Ruby 3.2 and Bundler.
+**Prerequisites:** Ruby 4.0 and Bundler.
 
 ```bash
 git clone https://github.com/cdrrazan/prasad.git my-site
@@ -94,8 +96,14 @@ Open <http://localhost:4000>. To build the static site into `_site/`:
 JEKYLL_ENV=production bundle exec jekyll build
 ```
 
-There is no test suite or linter. A successful `jekyll build` is the check, and CI runs
-it on every push and pull request.
+Run the specs, which build the site and check the generated HTML, feed, sitemap and
+pagination:
+
+```bash
+bundle exec rspec
+```
+
+CI runs the specs and a production build on every push and pull request.
 
 ## Installation methods
 
@@ -122,14 +130,16 @@ remote_theme: cdrrazan/prasad
 plugins:
   - jekyll-remote-theme
   - jekyll-archives
-  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-paginate-v2
   - jekyll-seo-tag
+  - jekyll-sitemap
 ```
 
 Limitations:
 - Only layouts, includes, Sass and assets come from the theme. Copy `index.html`,
-  `search.json`, `feed.xml`, `sitemap.xml`, `assets/css/custom.scss` and the
-  `jekyll-archives` and `paginate` settings from this repo into your site.
+  `search.json`, `assets/css/custom.scss` and the `jekyll-archives` and `pagination`
+  settings from this repo into your site.
 - GitHub Pages' built-in build doesn't support Jekyll 4 or jekyll-archives, so build with
   GitHub Actions (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
@@ -145,10 +155,10 @@ The main settings in `_config.yml`:
 |---|---|
 | `name`, `description` | Site name (title suffix, footer) and tagline |
 | `url`, `baseurl` | Full site URL (recommended; not set in the demo) and subfolder path (leave empty at a domain root) |
-| `paginate` | Posts per page on the home page (`6`) |
+| `pagination` | jekyll-paginate-v2 settings; `per_page` is the posts per home page (`6`) |
 | `authors` | Author map used by `author:` in posts |
 | `disqus` | Disqus shortname (comments load only when set) |
-| `google_analytics` | Universal Analytics ID |
+| `google_analytics` | GA4 measurement ID (`G-...`); loaded only when set, in production builds |
 | `sharethis` | ShareThis `<script>` tag, inserted into `<head>` |
 | `jekyll-archives` | Category archive pages using the `archive` layout |
 | `twitter`, `facebook` | Social metadata for jekyll-seo-tag |
@@ -224,12 +234,13 @@ graph TD
 ├── _sass/syntax.scss    # Code highlighting colours
 ├── assets/
 │   ├── css/             # theme.css (base), user.css (overrides), custom.scss
-│   ├── js/              # theme.js, user.js, plus bundled jQuery, Masonry, search
+│   ├── js/              # theme.js, user.js, plus bundled search and lunr.js
 │   ├── fonts/
 │   └── images/
 ├── index.html           # Home page
 ├── about.html  contact.html  theme-setup/   # Demo pages
-├── search.json  feed.xml  sitemap.xml       # Generated data files
+├── search.json          # Search index (feed.xml, sitemap.xml come from plugins)
+├── spec/                # RSpec suite (bundle exec rspec)
 ├── docs/                # Architecture, configuration, deployment guides
 └── .github/             # CI, Dependabot, issue and PR templates
 ```
@@ -257,8 +268,8 @@ Prasad is free and open source. If it saves you time, you can support its develo
 ## Credits
 
 Prasad started as a fork of the [Affiliates Jekyll theme](https://www.wowthemes.net/free-jekyll-template-affiliates/)
-by WowThemes.net. Bundled libraries (jQuery, Masonry with imagesLoaded,
-Simple-Jekyll-Search and lunr.js) keep their own licenses.
+by WowThemes.net. Bundled libraries (Simple-Jekyll-Search and lunr.js) and the
+CDN-loaded ones (Bootstrap, Font Awesome, three.js, vanta.js) keep their own licenses.
 
 ## License
 

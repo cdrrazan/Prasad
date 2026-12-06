@@ -18,7 +18,7 @@ Prasad is the modified form of Affiliates Jekyll Theme.
 <h3> Features </h3>
 
 - Built for Jekyll
-> Built for Jekyll 4.3
+> Built for Jekyll 4.4 and Ruby 4.0
 - Works on GitLab Pages, Netlify and GitHub Pages
 > GitHub Pages needs a GitHub Actions build: its default build doesn't support Jekyll 4 or jekyll-archives
 - Featured Posts
@@ -34,9 +34,9 @@ Prasad is the modified form of Affiliates Jekyll Theme.
     - Sharethis Integration
     - Formspree.io Contact
 - Design Features:
-    - Bootstrap v4.0.0-alpha.6
-    - Font Awesome
-    - Masonry
+    - Bootstrap 5.3.9
+    - Font Awesome 7
+    - CSS grid post cards (no jQuery)
 - Layouts:
     - Default
     - Sticky Sidebar
@@ -48,9 +48,9 @@ Prasad is the modified form of Affiliates Jekyll Theme.
 Let's move on to using Prasad template in Jekyll:
 
 [Download](https://github.com/cdrrazan/prasad/archive/master.zip) or Fork *cdrrazan/prasad*.
-- In your local project, open <code>_config.yml</code>. If your site is served from the domain root, leave <code>baseurl</code> empty (as in the demo config); if it lives in a subfolder, set it to that path, e.g. <code>baseurl: /blog</code>. Also, change your Google Analytics code, Disqus username, Authors, ShareThis code (https://www.sharethis.com/) etc.
+- In your local project, open <code>_config.yml</code>. If your site is served from the domain root, leave <code>baseurl</code> empty (as in the demo config); if it lives in a subfolder, set it to that path, e.g. <code>baseurl: /blog</code>. Also, change your Google Analytics 4 measurement ID (G-...), Disqus username, Authors, ShareThis code (https://www.sharethis.com/) etc.
 
-- Prasad's plugins (jekyll-paginate, jekyll-archives, jekyll-seo-tag and jekyll-feed) are listed in the <code>Gemfile</code>. Install them with:
+- Prasad's plugins (jekyll-paginate-v2, jekyll-archives, jekyll-seo-tag, jekyll-feed and jekyll-sitemap) are listed in the <code>Gemfile</code>. Install them with:
     - <code>$ bundle install</code>
 
 - Locate the files and customize:

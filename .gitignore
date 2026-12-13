@@ -19,3 +19,6 @@ vendor/
 
 # Jekyll incremental build metadata
 .jekyll-metadata
+
+# Personal Claude Code overrides (see CLAUDE.md)
+CLAUDE.local.md

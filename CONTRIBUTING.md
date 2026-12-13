@@ -26,8 +26,8 @@ The site is served at <http://localhost:4000> and rebuilds when you save a file.
 
 ## Pull requests
 
-1. Run the specs and build the site: `bundle exec rspec` and `bundle exec jekyll build`
-   (this is what CI runs).
+1. Lint, run the specs and build the site: `bundle exec standardrb`, `bundle exec rspec`
+   and `bundle exec jekyll build` (this is what CI runs).
 2. Check visual changes in a browser with `bundle exec jekyll serve`.
 3. Update the [README](README.md) or [`docs/`](docs/) if you add or change config keys,
    layouts, includes or front matter.
@@ -36,8 +36,16 @@ The site is served at <http://localhost:4000> and rebuilds when you save a file.
 
 ## Code style
 
-There is no linter configured; please follow [`.editorconfig`](.editorconfig) (UTF-8,
-LF, 2-space indentation) and the conventions already in the code:
+The Ruby in `spec/` is linted with [Standard](https://github.com/standardrb/standard)
+(CI runs it):
+
+```bash
+bundle exec standardrb         # check
+bundle exec standardrb --fix   # safe autocorrect
+```
+
+Everything else follows [`.editorconfig`](.editorconfig) (UTF-8, LF, 2-space
+indentation) and the conventions already in the code:
 
 | Area | Convention |
 |---|---|
@@ -63,8 +71,8 @@ bundle install
 bundle exec rspec
 ```
 
-CI runs the specs and a production `bundle exec jekyll build` on every push and pull
-request. Add or update a spec when you change a layout, include or config key.
+CI runs Standard, the specs and a production `bundle exec jekyll build` on every push
+and pull request. Add or update a spec when you change a layout, include or config key.
 
 ## Reporting bugs and security issues
 

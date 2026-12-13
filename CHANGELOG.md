@@ -22,6 +22,8 @@ No versions have been tagged yet.
 - Comment headers in every layout and include, and comments in `theme.js` and the
   stylesheets.
 - `exclude:` list in `_config.yml` so repository files aren't published with the site.
+- Standard (`bundle exec standardrb`) lints the Ruby specs, locally and in CI.
+- YARD docs on the spec support helpers.
 
 ### Changed
 

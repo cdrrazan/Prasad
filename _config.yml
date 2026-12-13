@@ -81,6 +81,8 @@ exclude:
   - CODE_OF_CONDUCT.md
   - CONTRIBUTING.md
   - SECURITY.md
+  - CLAUDE.md
+  - CLAUDE.local.md
   - docs/
   - demo/
   - demo.png

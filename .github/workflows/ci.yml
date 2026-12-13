@@ -1,6 +1,6 @@
 # Builds the theme's demo site on every push and pull request.
-# Runs the RSpec suite (which builds the site and checks the generated HTML)
-# and a clean production build.
+# Lints the Ruby specs with Standard, runs the RSpec suite (which builds the
+# site and checks the generated HTML) and a clean production build.
 name: CI
 
 on:
@@ -30,6 +30,9 @@ jobs:
         with:
           ruby-version: '3.4'
           bundler-cache: true
+
+      - name: Lint (Standard)
+        run: bundle exec standardrb
 
       - name: Run specs
         run: bundle exec rspec

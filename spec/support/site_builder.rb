@@ -13,16 +13,29 @@ module SiteBuilder
   @tmpdirs = []
 
   class << self
+    # Returns the build directory for a configuration, building it on first use.
+    #
+    # @param overrides [Hash{String => Object}] `_config.yml` keys to override
+    # @param env [String] value of `JEKYLL_ENV` during the build
+    # @return [String] path to the generated site
+    # @example
+    #   SiteBuilder.build({"disqus" => "demo"}, env: "development")
     def build(overrides = {}, env: "production")
       @builds[[overrides, env]] ||= run_build(overrides, env)
     end
 
+    # Deletes every temporary build directory. Called once after the suite.
+    #
+    # @return [void]
     def cleanup
       @tmpdirs.each { |dir| FileUtils.remove_entry(dir) if File.directory?(dir) }
     end
 
     private
 
+    # @param overrides [Hash{String => Object}]
+    # @param env [String]
+    # @return [String] the new temporary destination directory
     def run_build(overrides, env)
       destination = Dir.mktmpdir("prasad-site-")
       @tmpdirs << destination
@@ -41,6 +54,12 @@ module SiteBuilder
       destination
     end
 
+    # Sets `JEKYLL_ENV` for the block and restores the previous value, so one
+    # build's environment never leaks into another spec.
+    #
+    # @param env [String]
+    # @yield the build to run under that environment
+    # @return [Object] the block's result
     def with_jekyll_env(env)
       previous = ENV.fetch("JEKYLL_ENV", nil)
       ENV["JEKYLL_ENV"] = env

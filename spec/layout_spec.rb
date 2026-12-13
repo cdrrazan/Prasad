@@ -1,24 +1,28 @@
 # frozen_string_literal: true
 
 RSpec.describe "Default layout" do
-  BOOTSTRAP_CSS = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-  BOOTSTRAP_JS = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-  FONT_AWESOME = "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+  # `let`, not constants: a constant defined inside a describe block lands on
+  # Object and leaks into every other spec file.
+  let(:bootstrap_css) { "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" }
+  let(:bootstrap_js) { "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" }
+  let(:font_awesome) { "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" }
 
   # Bootstrap 4 alpha / 4.x classes and attributes that Bootstrap 5 removed.
-  REMOVED_BOOTSTRAP_CLASSES = %w[
-    navbar-toggleable-md navbar-toggler-right card-block card-columns form-group
-    btn-block pull-left pull-right ml-auto mr-auto pl-0 pr-0 text-right text-left
-    float-left float-right
-  ].freeze
+  let(:removed_bootstrap_classes) do
+    %w[
+      navbar-toggleable-md navbar-toggler-right card-block card-columns form-group
+      btn-block pull-left pull-right ml-auto mr-auto pl-0 pr-0 text-right text-left
+      float-left float-right
+    ]
+  end
 
   SiteHelpers::PAGES.each do |page|
     context "on #{page}" do
       subject(:doc) { html(page) }
 
       it "loads Bootstrap 5.3.9 CSS and JS from the CDN with SRI" do
-        css = doc.at(%(link[href="#{BOOTSTRAP_CSS}"]))
-        js = doc.at(%(script[src="#{BOOTSTRAP_JS}"]))
+        css = doc.at(%(link[href="#{bootstrap_css}"]))
+        js = doc.at(%(script[src="#{bootstrap_js}"]))
 
         expect(css).not_to be_nil
         expect(js).not_to be_nil
@@ -30,7 +34,7 @@ RSpec.describe "Default layout" do
 
       it "loads Font Awesome 7.3.1 once and no other version" do
         icon_sheets = stylesheet_hrefs(doc).grep(/font-?awesome/i)
-        expect(icon_sheets).to eq([FONT_AWESOME])
+        expect(icon_sheets).to eq([font_awesome])
       end
 
       it "loads no jQuery, Tether, Masonry or IE10 workaround" do
@@ -40,7 +44,7 @@ RSpec.describe "Default layout" do
 
       it "uses no class removed in Bootstrap 5" do
         used = doc.css("[class]").flat_map { |node| node["class"].split }
-        expect(used & REMOVED_BOOTSTRAP_CLASSES).to be_empty
+        expect(used & removed_bootstrap_classes).to be_empty
       end
 
       it "uses Bootstrap 5 data attributes" do

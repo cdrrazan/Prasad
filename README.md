@@ -70,7 +70,7 @@ paginated post cards in a CSS grid, category archives, search, Disqus comments a
 | Font Awesome Free (CDN) | 7.3.1 |
 | Simple-Jekyll-Search / lunr.js (bundled) | 1.7.2 / 2.3.9 |
 | three.js / vanta.js (CDN, home page only) | r134 / 0.5.24 |
-| RSpec / Nokogiri (specs) | 3.13 / 1.19 |
+| RSpec / Nokogiri / Standard (specs and lint) | 3.13 / 1.19 / 1.57 |
 
 ## Getting started
 
@@ -101,9 +101,10 @@ pagination:
 bundle config set --local with test   # once: the :test group is optional
 bundle install
 bundle exec rspec
+bundle exec standardrb                # lint the Ruby specs
 ```
 
-CI runs the specs and a production build on every push and pull request.
+CI runs Standard, the specs and a production build on every push and pull request.
 
 ## Installation methods
 

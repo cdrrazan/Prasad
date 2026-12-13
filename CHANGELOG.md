@@ -22,6 +22,8 @@ No versions have been tagged yet.
 - Comment headers in every layout and include, and comments in `theme.js` and the
   stylesheets.
 - `exclude:` list in `_config.yml` so repository files aren't published with the site.
+- Standard (`bundle exec standardrb`) lints the Ruby specs, locally and in CI.
+- YARD docs on the spec support helpers.
 
 ### Changed
 
@@ -45,7 +47,6 @@ No versions have been tagged yet.
 - Bundled lunr.js 2.1.5 → 2.3.9.
 - README rewritten: install methods, configuration reference, customization guide.
 - Code of Conduct updated to Contributor Covenant 2.1; contact is now github@rajan.dev.
-- GitLab Pages pipeline uses the `ruby:3.2` image.
 - Demo URL is now https://prasad.theme.rsynk.com.
 
 ### Fixed
